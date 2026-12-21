@@ -3,11 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0c1222" />
-  <title>From School Benchmates to Forever Soulmates — Happy Birthday</title>
-  <meta name="description" content="A cinematic birthday love story from ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಶಿವನೇನಹಳ್ಳಿ to forever." />
+  <meta name="theme-color" content="#0b1020" />
+  <title>From School Benchmates to Forever Soulmates</title>
+  <meta name="description" content="An automatically playing cinematic birthday love story from ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಶಿವನೇನಹಳ್ಳಿ to forever." />
 
-  <!-- Elegant Serif + Clean Body + Accurate Kannada Font -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=Noto+Sans+Kannada:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -15,773 +14,86 @@
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Scroll Progress Bar -->
-  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  <div id="cinema-app" class="cinema-app" role="application" aria-label="From School Benchmates to Forever Soulmates cinematic film">
+    <main id="scene-stage" class="scene-stage" aria-live="polite">
+      <div id="media-layer-a" class="media-layer is-active" aria-hidden="true"></div>
+      <div id="media-layer-b" class="media-layer" aria-hidden="true"></div>
+      <div id="bus-light-sweep" class="bus-light-sweep" aria-hidden="true"></div>
+      <div id="mood-overlay" class="mood-overlay" aria-hidden="true"></div>
+      <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+      <div id="scene-overlay" class="scene-overlay"></div>
 
-  <!-- Lightweight Ambient Particle Canvas (dust motes, leaves, petals, stars, confetti, fireworks) -->
-  <canvas id="ambient-canvas" aria-hidden="true"></canvas>
+      <div id="loading-pill" class="loading-pill" role="status" aria-live="polite">
+        <span class="loading-dot"></span>
+        <span>Preparing next memory…</span>
+      </div>
+    </main>
 
-  <!-- Floating Navigation Header -->
-  <header class="story-topbar" id="story-topbar">
-    <a href="#top" class="topbar-brand" aria-label="Back to opening scene">
-      <span data-icon="heart" data-icon-size="16" data-icon-fill="true" style="color:#e39aa6;"></span>
-      <span><span class="brand-full">Benchmates to </span>Forever</span>
-    </a>
-
-    <div class="topbar-chapter-label" id="topbar-chapter-label">01 · Our Story Begins</div>
-
-    <div class="topbar-actions">
-      <button type="button" class="icon-btn" id="ambient-music-btn" aria-label="Play soft background melody" title="Toggle soft background chimes">
-        <span data-icon="volumeX" data-icon-size="17"></span>
-      </button>
-      <button type="button" class="icon-btn" id="open-timeline-btn" aria-label="Open chapter timeline" title="Chapters">
-        <span data-icon="menu" data-icon-size="18"></span>
-      </button>
-    </div>
-  </header>
-
-  <!-- Desktop Side Timeline Dots -->
-  <nav class="timeline-dots" id="timeline-dots" aria-label="Story chapters"></nav>
-
-  <!-- Mobile & Desktop Timeline Drawer -->
-  <aside class="timeline-drawer" id="timeline-drawer" aria-hidden="true" aria-label="Chapter timeline">
-    <div class="timeline-backdrop" id="timeline-backdrop"></div>
-    <div class="timeline-panel">
-      <div class="timeline-header">
-        <div>
-          <p style="font-size:0.72rem;letter-spacing:0.14em;text-transform:uppercase;color:#f0cf89;">Our Journey</p>
-          <h2 class="serif" style="font-size:1.7rem;color:#fff;">Chapters</h2>
-        </div>
-        <button type="button" class="icon-btn" id="close-timeline-btn" aria-label="Close chapters">
-          <span data-icon="x" data-icon-size="18"></span>
+    <!-- Full-screen cinematic title scene with a single button -->
+    <section id="title-curtain" class="title-curtain" aria-label="Opening title">
+      <div id="title-bg" class="title-bg" aria-hidden="true"></div>
+      <div class="title-scrim" aria-hidden="true"></div>
+      <div class="title-content">
+        <h1 class="film-title">From School Benchmates<br />to Forever Soulmates</h1>
+        <button type="button" id="start-film-btn" class="start-film-btn">
+          <span>ನಮ್ಮ ಕಥೆ ನೋಡೋಣ</span>
+          <span aria-hidden="true">❤️</span>
         </button>
       </div>
-      <ul class="timeline-list" id="timeline-list"></ul>
-    </div>
-  </aside>
-
-  <!-- ======================================================================
-       OPENING CURTAIN — CINEMATIC ENTRANCE
-       ====================================================================== -->
-  <section class="hero-curtain" id="top">
-    <div class="hero-bg-media" data-scene="primarySchool"></div>
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-      <div class="hero-bell-badge">
-        <span data-icon="bell" data-icon-size="15"></span>
-        <span>A Birthday Love Story</span>
-      </div>
-
-      <h1 class="hero-concept">From School Benchmates<br />to Forever Soulmates</h1>
-
-      <p class="hero-school-kn">ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಶಿವನೇನಹಳ್ಳಿ</p>
-
-      <p class="hero-subtitle">Every beautiful love story has a beginning. Ours began here...</p>
-
-      <button type="button" class="btn-primary-story" id="start-story-btn">
-        <span>ನಮ್ಮ ಕಥೆ ನೋಡೋಣ</span>
-        <span data-icon="heart" data-icon-size="18" data-icon-fill="true"></span>
-      </button>
-
-      <p class="hero-hint">
-        <span data-icon="music2" data-icon-size="13"></span>
-        <span>Sound is muted by default — tap the speaker icon above anytime for soft chimes.</span>
-      </p>
-    </div>
-
-    <div class="hero-scroll-indicator" aria-hidden="true">
-      <span data-icon="chevronDown" data-icon-size="26"></span>
-    </div>
-  </section>
-
-  <main>
-    <!-- ====================================================================
-         CHAPTER 1: OPENING SCENE — PRIMARY SCHOOL SHIVANENAHALLY
-         ==================================================================== -->
-    <section class="chapter chapter-ch1" id="chapter-1" aria-labelledby="ch1-title">
-      <div class="chapter-inner">
-        <header class="chapter-header reveal">
-          <span class="eyebrow" style="color:var(--school-blue);">
-            <span data-icon="school" data-icon-size="14"></span>
-            Chapter 01 · Primary School
-          </span>
-          <h2 class="chapter-title" id="ch1-title">Our Story Begins</h2>
-          <p class="school-name-kn" style="color:var(--school-navy);">ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಶಿವನೇನಹಳ್ಳಿ</p>
-          <p class="quote-en" style="color:var(--ink-soft);">Every beautiful love story has a beginning. Ours began here...</p>
-        </header>
-
-        <!-- Scene 1A: Morning Courtyard -->
-        <div class="scene-frame tall-mobile reveal" data-scene="primarySchool" style="margin-bottom:clamp(44px,7vw,78px);">
-          <span class="scene-tag">
-            <span data-icon="sun" data-icon-size="13"></span>
-            Morning Sunlight · Village Courtyard · Brass Bell
-          </span>
-        </div>
-
-        <!-- Scene 1B: Childhood Fights -->
-        <div class="story-split reveal">
-          <div class="story-visual">
-            <div class="scene-frame" data-scene="childhoodFights">
-              <span class="scene-tag">
-                <span data-icon="pencil" data-icon-size="13"></span>
-                Little Bench Fights
-              </span>
-            </div>
-          </div>
-          <div class="story-copy">
-            <span class="uniform-pill">
-              <span class="swatch sky"></span>
-              <span class="swatch navy"></span>
-              Karnataka Govt School Blue Uniforms
-            </span>
-            <h3>Two little kids who couldn't agree on anything</h3>
-            <ul class="playful-list">
-              <li><span data-icon="bookOpen" data-icon-size="16"></span> Fighting over seats in the classroom.</li>
-              <li><span data-icon="sparkles" data-icon-size="16"></span> Arguing over silly little things.</li>
-              <li><span data-icon="bird" data-icon-size="16"></span> Teasing each other &amp; making angry faces.</li>
-              <li><span data-icon="heart" data-icon-size="16"></span> Never agreeing with anything the other said!</li>
-            </ul>
-            <p class="caption-kn light-card">ಮೊದಮೊದಲು ಇಬ್ಬರಿಗೂ ಆಗ್ತಾನೇ ಇರಲಿಲ್ಲ... ಯಾವಾಗಲೂ ಜಗಳವೇ!</p>
-          </div>
-        </div>
-
-        <div class="chapter-divider" style="color:var(--school-blue);">
-          <span data-icon="heart" data-icon-size="16" data-icon-fill="true"></span>
-        </div>
-
-        <!-- Scene 1C: Innocent Care & Protection -->
-        <div class="story-split reverse reveal">
-          <div class="story-visual">
-            <div class="scene-frame" data-scene="childhoodCare">
-              <span class="scene-tag">
-                <span data-icon="sun" data-icon-size="13"></span>
-                Where Care Quietly Began
-              </span>
-            </div>
-          </div>
-          <div class="story-copy">
-            <h3>And then, without noticing, he began protecting her</h3>
-            <p>
-              Slowly, those silly fights softened into quiet care. He started safeguarding her, looking after her, and making sure nobody ever troubled her.
-            </p>
-            <p>
-              Even when she never thought of herself as special or pretty, he saw something magical in her. He loved her wholeheartedly, without ever caring about appearances.
-            </p>
-            <p class="caption-kn light-card">ಅವಳಿಗೆ ಅವಳೇ ಅಷ್ಟೊಂದು ವಿಶೇಷ ಅಂತ ಅನಿಸಿರಲಿಲ್ಲ... ಆದರೆ ಅವನಿಗೆ ಅವಳೇ ಪ್ರಪಂಚವಾಗಿದ್ದಳು.</p>
-          </div>
-        </div>
-      </div>
     </section>
 
-    <!-- ====================================================================
-         CHAPTER 2: HIGH SCHOOL — GOVT HIGH SCHOOL, JAVAGAL
-         ==================================================================== -->
-    <section class="chapter chapter-ch2" id="chapter-2" aria-labelledby="ch2-title">
-      <div class="chapter-inner">
-        <header class="chapter-header reveal">
-          <span class="eyebrow" style="color:var(--field-deep);">
-            <span data-icon="trees" data-icon-size="14"></span>
-            Chapter 02 · High School
-          </span>
-          <h2 class="chapter-title" id="ch2-title">Govt High School, Javagal</h2>
-          <p class="school-name-kn" style="color:var(--field-deep);">ಸರ್ಕಾರಿ ಪ್ರೌಢಶಾಲೆ, ಜಾವಗಲ್</p>
-          <p style="color:var(--ink-soft);">Growing taller, still in blue uniforms, still side by side.</p>
-        </header>
-
-        <!-- Bicycle Journey -->
-        <div class="story-split reveal">
-          <div class="story-visual">
-            <div class="scene-frame" data-scene="highschoolBicycles">
-              <span class="scene-tag">
-                <span data-icon="bike" data-icon-size="13"></span>
-                Peaceful Village Road · Green Fields
-              </span>
-            </div>
-            <div class="bicycle-banner" aria-hidden="true">
-              <div class="bicycle-track-line"></div>
-              <div class="cyclist-pair">
-                <span data-icon="bike" data-icon-size="28"></span>
-                <span data-icon="heart" data-icon-size="14" data-icon-fill="true" style="color:#c77b78;margin-bottom:16px;"></span>
-                <span data-icon="bike" data-icon-size="28"></span>
-              </div>
-            </div>
-          </div>
-          <div class="story-copy">
-            <h3>Two bicycles along green fields</h3>
-            <p>
-              Every morning to school and every evening back home, two bicycles rolled along the peaceful village road lined with lush green fields and swaying trees.
-            </p>
-            <p>
-              He kept riding carefully beside her, glancing over to make sure she reached home safely. Simple, innocent school-life moments that felt like a warm song.
-            </p>
-          </div>
-        </div>
-
-        <!-- The Unexpected Disappearance -->
-        <div class="story-split reverse reveal">
-          <div class="story-visual">
-            <div class="scene-frame" data-scene="highschoolAbsence">
-              <span class="scene-tag">
-                <span data-icon="cloudRain" data-icon-size="13"></span>
-                6–7 Months · Passing Seasons
-              </span>
-            </div>
-            <div class="season-strip">
-              <div class="season-chip"><strong>Days</strong>Empty bench</div>
-              <div class="season-chip"><strong>Weeks</strong>Watching the gate</div>
-              <div class="season-chip"><strong>6–7 Months</strong>Missing him silently</div>
-            </div>
-          </div>
-          <div class="story-copy">
-            <h3>The unexpected disappearance</h3>
-            <p>
-              One day, he suddenly stopped coming to school. Days stretched into weeks, and weeks turned into six to seven quiet months.
-            </p>
-            <p>
-              She kept looking toward his usual spot in the classroom and toward the school entrance, wondering where he had gone — missing him deeply before even understanding how much his presence meant to her.
-            </p>
-            <p class="caption-kn light-card" style="border-color:rgba(56,73,98,0.22);">ಪ್ರತಿದಿನ ಕಾಣುತ್ತಿದ್ದ ಮುಖ... ಒಂದು ದಿನ ಇದ್ದಕ್ಕಿದ್ದಂತೆ ಕಾಣೆಯಾಗಿತ್ತು.</p>
-          </div>
-        </div>
-
-        <!-- The Happiest Return -->
-        <div class="story-split reveal">
-          <div class="story-visual">
-            <div class="scene-frame" data-scene="highschoolReturn">
-              <span class="scene-tag">
-                <span data-icon="sun" data-icon-size="13"></span>
-                The Happiest Return
-              </span>
-            </div>
-          </div>
-          <div class="story-copy">
-            <h3>And then one bright morning, he came back!</h3>
-            <p>
-              She noticed him from a distance at the school gate. For one breathless second, she couldn't believe her eyes — and then her face lit up with the biggest smile!
-            </p>
-            <p>
-              She became so impossibly happy that she literally started dancing with excitement. Joyful, silly, cute, and unforgettable.
-            </p>
-            <p class="caption-kn light-card">ಅವನು ಮತ್ತೆ ಬಂದಿದ್ದ... ಅವಳ ಖುಷಿಗೆ ಕಾರಣವೂ ಮತ್ತೆ ಸಿಕ್ಕಿತ್ತು!</p>
-          </div>
-        </div>
+    <!-- Subtle auto-hiding cinema control bar -->
+    <footer id="cinema-controls" class="cinema-controls" aria-label="Film playback controls">
+      <div
+        id="film-progress-track"
+        class="film-progress-track"
+        role="progressbar"
+        aria-label="Film progress"
+        title="Click to jump to a scene"
+      >
+        <div id="film-progress-fill" class="film-progress-fill"></div>
       </div>
-    </section>
 
-    <!-- ====================================================================
-         CHAPTER 3: COLLEGE — A NEW CHAPTER
-         ==================================================================== -->
-    <section class="chapter chapter-ch3" id="chapter-3" aria-labelledby="ch3-title">
-      <div class="chapter-inner">
-        <header class="chapter-header reveal">
-          <span class="eyebrow" style="color:var(--college-terracotta);">
-            <span data-icon="graduationCap" data-icon-size="14"></span>
-            Chapter 03 · College Beside School
-          </span>
-          <h2 class="chapter-title" id="ch3-title">A New Chapter, Right Next Door</h2>
-          <p style="color:var(--ink-soft);">New buildings, one year junior — yet their paths kept crossing.</p>
-        </header>
-
-        <div class="story-split reveal">
-          <div class="story-visual">
-            <div class="scene-frame" data-scene="collegeCampus">
-              <span class="scene-tag">
-                <span data-icon="calendarDays" data-icon-size="13"></span>
-                College Beside High School
-              </span>
-            </div>
-          </div>
-          <div class="story-copy">
-            <h3>One year senior, same steady heart</h3>
-            <p>
-              After high school, he joined the college right beside their high school, while she was still finishing school one year junior to him.
-            </p>
-            <p>
-              He was growing older, taller, and stepping into a bigger world — yet his care remained completely unchanged. Waiting nearby, quietly looking out for her, and sharing those effortless smiles whenever their eyes met.
-            </p>
-            <p class="quote-en" style="color:var(--college-terracotta);">Different gates. Same reason to smile.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER 4: PUC — HOURS OF CONVERSATIONS
-         ==================================================================== -->
-    <section class="chapter chapter-ch4" id="chapter-4" aria-labelledby="ch4-title">
-      <div class="chapter-inner">
-        <header class="chapter-header reveal">
-          <span class="eyebrow" style="color:var(--gold-soft);">
-            <span data-icon="phoneCall" data-icon-size="14"></span>
-            Chapter 04 · PUC Days
-          </span>
-          <h2 class="chapter-title" id="ch4-title" style="color:#fff8ec;">Hours of Conversations</h2>
-          <p class="quote-en" style="color:var(--champagne);">Hours became minutes when we talked.</p>
-        </header>
-
-        <div class="scene-frame dark tall-mobile reveal" data-scene="pucCalls">
-          <span class="scene-tag">
-            <span data-icon="phone" data-icon-size="13"></span>
-            Late-Night Calls · Endless Smiles
-          </span>
-        </div>
-
-        <div class="puc-status-bar reveal">
-          <span class="night-pill"><span class="live-dot"></span> On Call — Smiling at their phones</span>
-          <span class="night-pill">
-            <span data-icon="clock" data-icon-size="16"></span>
-            <span id="puc-clock">09:15 PM</span>
-          </span>
-        </div>
-
-        <div style="max-width:680px;margin:28px auto 0;text-align:center;" class="reveal">
-          <p class="caption-kn dark-card">ಮಾತು ಶುರು ಮಾಡಿದ್ರೆ ಸಮಯ ಹೋಗೋದೇ ಗೊತ್ತಾಗ್ತಿರಲಿಲ್ಲ...</p>
-          <p style="margin-top:16px;color:var(--ink-light-muted);">
-            Him smiling through his phone. Her curled up on her bed giggling into hers. Glancing at the clock only to realise hours had vanished — and neither of them ever wanting to say goodnight.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER 5: DEGREE — THE SHOULDER THAT FELT LIKE HOME
-         ==================================================================== -->
-    <section class="chapter chapter-ch5" id="chapter-5" aria-labelledby="ch5-title">
-      <div class="chapter-inner">
-        <header class="chapter-header reveal">
-          <span class="eyebrow" style="color:#7e4b45;">
-            <span data-icon="heart" data-icon-size="14" data-icon-fill="true"></span>
-            Chapter 05 · Degree Days
-          </span>
-          <h2 class="chapter-title" id="ch5-title">The Shoulder That Felt Like Home</h2>
-          <p style="color:var(--ink-soft);">Tap through the memories that turned ordinary days into forever.</p>
-        </header>
-
-        <!-- Interactive Memory Tabs -->
-        <div class="memory-tabs reveal" role="tablist" aria-label="Degree day memories">
-          <button type="button" class="memory-tab active" role="tab">
-            <span data-icon="busFront" data-icon-size="16"></span> Bus Shoulder Moment
+      <div class="controls-row">
+        <div class="controls-group">
+          <button type="button" id="ctrl-prev" class="ctrl-btn" aria-label="Previous scene" title="Previous scene (←)">
+            <span data-icon="skipBack" data-icon-size="16"></span>
           </button>
-          <button type="button" class="memory-tab" role="tab">
-            <span data-icon="utensils" data-icon-size="16"></span> Feeding &amp; First Bite
+          <button type="button" id="ctrl-play-pause" class="ctrl-btn ctrl-btn-primary" aria-label="Pause film" title="Pause / Play (Space)">
+            <span data-icon="pause" data-icon-size="18" data-icon-fill="true"></span>
           </button>
-          <button type="button" class="memory-tab" role="tab">
-            <span data-icon="gem" data-icon-size="16"></span> The Nose Pin Gift
+          <button type="button" id="ctrl-next" class="ctrl-btn" aria-label="Next scene" title="Next scene (→)">
+            <span data-icon="skipForward" data-icon-size="16"></span>
           </button>
+          <span id="ctrl-scene-counter" class="scene-counter" aria-hidden="true">1 / 20</span>
         </div>
 
-        <!-- Panel 1: Bus Journey -->
-        <div class="memory-panel active" role="tabpanel">
-          <div class="story-split" style="margin-bottom:0;">
-            <div class="story-visual">
-              <div class="scene-frame" data-scene="degreeBus">
-                <span class="scene-tag">
-                  <span data-icon="busFront" data-icon-size="13"></span>
-                  Karnataka Public Bus · Golden Sunset
-                </span>
-              </div>
-            </div>
-            <div class="story-copy">
-              <h3>And then, he rested his head on her shoulder</h3>
-              <p>
-                They sat beside each other near the open bus window while sunlit fields and trees moved slowly past. Everything in the noisy world suddenly turned soft and quiet.
-              </p>
-              <p class="caption-kn light-card">ಆ ಒಂದು ಕ್ಷಣ... ಅವನ ತಲೆ ನನ್ನ ಭುಜದ ಮೇಲಿತ್ತು. ಆ ಕ್ಷಣಕ್ಕಿಂತ ಸುಂದರವಾದ ನೆನಪು ಮತ್ತೊಂದಿಲ್ಲ.</p>
-              <p class="quote-en" style="color:#7e4b45;">Sometimes, home is not a place. It's a person.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel 2: Feeding, Tissue & First Bite Tradition -->
-        <div class="memory-panel" role="tabpanel">
-          <div class="story-split" style="margin-bottom:0;">
-            <div class="story-visual">
-              <div class="scene-frame" data-scene="degreeFirstBite">
-                <span class="scene-tag">
-                  <span data-icon="utensils" data-icon-size="13"></span>
-                  The First Bite Tradition
-                </span>
-              </div>
-            </div>
-            <div class="story-copy">
-              <h3>Feeding her, wiping her mouth &amp; the very first bite</h3>
-              <p>
-                Eating together became one of their sweetest rituals. He lovingly fed her food and gently took a tissue to wipe her mouth — naturally, respectfully, full of quiet affection.
-              </p>
-              <p class="caption-kn light-card">ಅವನು ತಿನ್ನೋ ಮೊದಲು ಮೊದಲ ತುತ್ತು ಯಾವಾಗಲೂ ನನಗೇ...</p>
-              <p class="quote-en" style="color:#7e4b45;">Not just food. It's his way of saying, 'You come first.'</p>
-            </div>
-          </div>
-
-          <div class="tradition-grid">
-            <div class="tradition-card">
-              <span data-icon="utensils" data-icon-size="20" style="color:#7e4b45;"></span>
-              <h4>Before he takes a bite</h4>
-              <p>Wherever they are — every single meal begins with her taking the very first bite.</p>
-            </div>
-            <div class="tradition-card">
-              <span data-icon="heart" data-icon-size="20" style="color:#c77b78;" data-icon-fill="true"></span>
-              <h4>Gentle care with a tissue</h4>
-              <p>The smallest gestures say the loudest things when someone truly loves you.</p>
-            </div>
-            <div class="tradition-card">
-              <span data-icon="sparkles" data-icon-size="20" style="color:#d9a043;"></span>
-              <h4>Different places, same promise</h4>
-              <p>Every occasion, every meal, every birthday cake — she always comes first.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Panel 3: The Nose Pin Incident -->
-        <div class="memory-panel" role="tabpanel">
-          <div class="story-split" style="margin-bottom:0;">
-            <div class="story-visual">
-              <div class="scene-frame" data-scene="degreeNosePin">
-                <span class="scene-tag">
-                  <span data-icon="gift" data-icon-size="13"></span>
-                  Bought With His Own Money
-                </span>
-              </div>
-            </div>
-            <div class="story-copy">
-              <h3>A tiny nose pin filled with so much love</h3>
-              <p>
-                One day, he went to a small jewellery shop and carefully picked out a delicate nose pin — buying it for her with his very own money.
-              </p>
-              <p>
-                When he placed it in her hands, her surprise turned into pure glowing happiness. It was tiny, yet it carried a whole heart inside it.
-              </p>
-              <p class="caption-kn light-card">ತನ್ನ ದುಡ್ಡಿನಲ್ಲಿ ನನಗಾಗಿ ಮೂಗುತಿ ತಂದುಕೊಟ್ಟ ಆ ದಿನ... ಚಿಕ್ಕ ಉಡುಗೊರೆಯಲ್ಲೂ ಎಷ್ಟೊಂದು ಪ್ರೀತಿ ಇತ್ತು!</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="memory-nav-row">
-          <button type="button" class="btn-outline-warm" id="mem-prev-btn">
-            <span data-icon="arrowLeft" data-icon-size="16"></span> Previous Memory
+        <div class="controls-group">
+          <button type="button" id="ctrl-mute" class="ctrl-btn" aria-label="Mute sound" title="Mute / Unmute (M)">
+            <span data-icon="volume2" data-icon-size="17"></span>
           </button>
-          <button type="button" class="btn-outline-warm" id="mem-next-btn">
-            Next Memory <span data-icon="arrowRight" data-icon-size="16"></span>
+          <input
+            type="range"
+            id="ctrl-volume"
+            class="ctrl-volume"
+            min="0"
+            max="1"
+            step="0.05"
+            value="0.85"
+            aria-label="Volume"
+          />
+          <button type="button" id="ctrl-motion" class="ctrl-btn" aria-label="Switch to low-motion mode" title="Toggle low-motion mode">
+            <span data-icon="film" data-icon-size="16"></span>
+          </button>
+          <button type="button" id="ctrl-replay" class="ctrl-btn" aria-label="Replay film" title="Replay film (R)">
+            <span data-icon="rotateCcw" data-icon-size="16"></span>
           </button>
         </div>
       </div>
-    </section>
+    </footer>
 
-    <!-- ====================================================================
-         CHAPTER 6: GROWING UP — BUT NEVER GROWING APART
-         ==================================================================== -->
-    <section class="chapter chapter-ch6" id="chapter-6" aria-labelledby="ch6-title">
-      <div class="chapter-inner">
-        <header class="chapter-header reveal">
-          <span class="eyebrow" style="color:#6c4262;">
-            <span data-icon="briefcase" data-icon-size="14"></span>
-            Chapter 06 · Growing Up
-          </span>
-          <h2 class="chapter-title" id="ch6-title">Growing Up — Never Growing Apart</h2>
-          <p style="color:var(--ink-soft);">Double graduation complete. Working days begun. One love unchanged.</p>
-        </header>
-
-        <div class="scene-frame tall-mobile reveal" data-scene="adulthoodTogether">
-          <span class="scene-tag">
-            <span data-icon="sparkles" data-icon-size="13"></span>
-            Still Choosing Each Other
-          </span>
-        </div>
-
-        <div class="evolution-grid reveal">
-          <div class="evolution-card">
-            <p class="evolution-from">Blue school uniforms</p>
-            <span class="evolution-arrow" data-icon="chevronDown" data-icon-size="18"></span>
-            <p class="evolution-to">College clothes</p>
-          </div>
-          <div class="evolution-card">
-            <p class="evolution-from">College days</p>
-            <span class="evolution-arrow" data-icon="chevronDown" data-icon-size="18"></span>
-            <p class="evolution-to">Working days</p>
-          </div>
-          <div class="evolution-card">
-            <p class="evolution-from">Childhood fights</p>
-            <span class="evolution-arrow" data-icon="chevronDown" data-icon-size="18"></span>
-            <p class="evolution-to">Endless conversations</p>
-          </div>
-          <div class="evolution-card">
-            <p class="evolution-from">Innocent affection</p>
-            <span class="evolution-arrow" data-icon="chevronDown" data-icon-size="18"></span>
-            <p class="evolution-to">Deep, lasting love</p>
-          </div>
-        </div>
-
-        <!-- Funny Interactive Phone-Call Sequence -->
-        <div class="call-simulator reveal" aria-label="Playful phone call memory">
-          <div class="phone-badge ringing" id="call-badge">
-            <span data-icon="phoneCall" data-icon-size="28"></span>
-          </div>
-          <h3 class="call-status-text" id="call-status">Incoming Call — Your Idiot</h3>
-          <p class="call-subtext" id="call-sub">Try cutting his call and see what happens...</p>
-          <span class="call-counter" id="call-counter">Calls cut: 0 · Redials: 0</span>
-
-          <div class="call-btn-row">
-            <button type="button" class="call-action-btn call-cut" id="call-cut-btn">
-              <span data-icon="phoneOff" data-icon-size="17"></span> Cut Call
-            </button>
-            <button type="button" class="call-action-btn call-accept" id="call-accept-btn">
-              <span data-icon="phone" data-icon-size="17"></span> Answer
-            </button>
-          </div>
-
-          <p class="kn" style="margin-top:22px;color:#f5dfb8;font-size:1.08rem;">
-            "ನೀನು ಸಾವಿರ ಸಲ call cut ಮಾಡಿದ್ರೂ... ನಾನು ಮತ್ತೆ ಮತ್ತೆ call ಮಾಡ್ತೀನಿ!"
-          </p>
-        </div>
-
-        <div style="max-width:700px;margin:38px auto 0;text-align:center;" class="reveal">
-          <p class="quote-en" style="color:#533046;margin-bottom:14px;">
-            For him, she is not just someone he loves. She is his entire world.
-          </p>
-          <p style="color:var(--ink-soft);">
-            She is one lucky girl in the world. Not because her life is perfect, but because she has someone who keeps choosing her.
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER 7: THE MOST SPECIAL SCENE — HER TURN TO PROPOSE
-         ==================================================================== -->
-    <section class="chapter chapter-ch7" id="chapter-7" aria-labelledby="ch7-title">
-      <div class="chapter-inner">
-        <header class="chapter-header reveal">
-          <span class="eyebrow" style="color:#ffe2b8;">
-            <span data-icon="sparkles" data-icon-size="14"></span>
-            Chapter 07 · The Surprise Proposal
-          </span>
-          <h2 class="chapter-title" id="ch7-title" style="color:#fff8ed;">Her Turn To Express Her Love</h2>
-          <p style="color:rgba(255,244,230,0.86);">At sunset, beneath fairy lights, this time she kneels on one knee.</p>
-        </header>
-
-        <div class="scene-frame dark tall-mobile reveal" data-scene="proposalSunset">
-          <span class="scene-tag">
-            <span data-icon="heart" data-icon-size="13" data-icon-fill="true"></span>
-            Golden Sunset · On One Knee
-          </span>
-        </div>
-
-        <div class="proposal-dialogue-box reveal">
-          <p class="proposal-line revealed">ಲೂ ಇಡಿಯಟ್... ಯಾಕೆ ಅಷ್ಟು ಲವ್ ಮಾಡ್ತೀಯ ನನ್ನ?</p>
-          <p class="proposal-line">ನೀನು ಅಷ್ಟು ಲವ್ ಮಾಡಿದ್ರೆ ನನಗೆ ಕಷ್ಟ ಆಗುತ್ತೆ... ಯಾಕಂದ್ರೆ ತಿರುಗಿಸಿ ನಾನು ಅಷ್ಟು ಲವ್ ಕೊಡೋಕೆ ಆಗಲ್ಲ ಅನ್ಸುತ್ತೆ. 😌</p>
-          <p class="proposal-line">ನಿನ್ನಷ್ಟು ಲವ್ ಮಾಡಿಲ್ಲ ಅಂದ್ರೂ... ನಾನು ನಿನ್ನ ಲವ್ ಮಾಡ್ತೀನಿ.</p>
-          <p class="proposal-line">ಯಾವಾಗಲೂ ನನ್ನ ಜೊತೆ ಇರು... ಇರ್ತೀಯ ಅಲ್ವಾ?</p>
-
-          <button type="button" class="proposal-btn" id="reveal-proposal-btn">
-            <span data-icon="heart" data-icon-size="17" data-icon-fill="true"></span>
-            <span>Read next line (1/4)</span>
-          </button>
-
-          <div class="proposal-afterglow" id="proposal-afterglow">
-            <p style="font-size:0.88rem;color:#ffe2b8;margin-bottom:10px;letter-spacing:0.08em;text-transform:uppercase;">
-              He smiles softly, holds her hand &amp; pulls her into a warm embrace
-            </p>
-            <p class="quote-en" style="color:#fff5e6;">
-              "Maybe I don't know how to love as loudly as you do... but I want to love you in my own way, every single day."
-            </p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER 8: HER SONG — A PERSONAL MUSICAL MOMENT
-         ==================================================================== -->
-    <section class="chapter chapter-ch8" id="chapter-8" aria-labelledby="ch8-title">
-      <div class="chapter-inner">
-        <header class="chapter-header reveal">
-          <span class="eyebrow" style="color:var(--rose);">
-            <span data-icon="music2" data-icon-size="14"></span>
-            Chapter 08 · Her Voice
-          </span>
-          <h2 class="chapter-title kn" id="ch8-title" style="color:#fff8ec;">ಒಂದು ಚಿಕ್ಕ ಹಾಡು... ನಿನಗಾಗಿ ಮಾತ್ರ ❤️</h2>
-          <p class="quote-en" style="color:var(--champagne);">Because sometimes, words are not enough.</p>
-        </header>
-
-        <div class="song-player-card reveal">
-          <div class="song-upload-notice" id="song-upload-notice">
-            <p style="color:#f5dfb8;font-size:0.94rem;">
-              Attach the real audio recording sung by her (MP3, WAV, M4A, or OGG) to play it right here inside the story.
-            </p>
-            <label for="song-file-input" class="song-upload-label">
-              <span data-icon="upload" data-icon-size="16"></span>
-              <span>Choose Her Song Recording</span>
-            </label>
-            <input type="file" id="song-file-input" class="file-input-hidden" accept="audio/*" />
-          </div>
-
-          <div class="vinyl-visualizer-wrap">
-            <div class="vinyl-disc" id="vinyl-disc">
-              <span class="vinyl-center-icon" data-icon="music2" data-icon-size="24"></span>
-            </div>
-            <canvas class="visualizer-canvas" id="song-visualizer" width="460" height="68" aria-label="Music visualizer"></canvas>
-          </div>
-
-          <p class="song-track-name" id="song-track-name">Waiting for her recording...</p>
-          <p style="font-size:0.82rem;color:var(--ink-light-muted);">No placeholder vocals are played — only her real voice belongs here.</p>
-
-          <div class="song-controls">
-            <div class="progress-row">
-              <span id="song-current">0:00</span>
-              <input type="range" id="song-seek" class="range-slider" min="0" max="100" value="0" aria-label="Song progress" />
-              <span id="song-duration">0:00</span>
-            </div>
-
-            <div class="control-buttons">
-              <label for="song-file-input" class="icon-btn" title="Replace audio file" aria-label="Upload or replace song" style="cursor:pointer;">
-                <span data-icon="upload" data-icon-size="17"></span>
-              </label>
-              <button type="button" class="play-main-btn" id="song-play-btn" disabled aria-label="Play song">
-                <span data-icon="play" data-icon-size="24" data-icon-fill="true"></span>
-              </button>
-              <div class="volume-group">
-                <button type="button" class="icon-btn" id="song-mute-btn" aria-label="Mute song">
-                  <span data-icon="volume2" data-icon-size="17"></span>
-                </button>
-                <input type="range" id="song-volume" class="range-slider" min="0" max="1" step="0.05" value="0.9" aria-label="Volume" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER 9: THE BIRTHDAY CAKE CUTTING — OUR LITTLE FOREVER
-         ==================================================================== -->
-    <section class="chapter chapter-ch9" id="chapter-9" aria-labelledby="ch9-title">
-      <div class="chapter-inner">
-        <header class="chapter-header reveal">
-          <span class="eyebrow" style="color:var(--gold-soft);">
-            <span data-icon="cake" data-icon-size="14"></span>
-            Chapter 09 · Birthday Celebration
-          </span>
-          <h2 class="chapter-title" id="ch9-title" style="color:#fff8ec;">The Birthday Cake Cutting</h2>
-          <p style="color:var(--ink-light-muted);">Candlelight, balloons, fairy lights — and our favorite silly conversation.</p>
-        </header>
-
-        <div class="cake-stage reveal">
-          <div class="scene-frame dark tall-mobile" data-scene="birthdayCake">
-            <span class="scene-tag">
-              <span data-icon="flame" data-icon-size="13"></span>
-              Warm Candlelight · First Bite Forever
-            </span>
-          </div>
-
-          <div class="cake-interactive-bar">
-            <button type="button" class="cake-step-btn" id="cut-cake-btn">
-              <span data-icon="cake" data-icon-size="17"></span> Cut the Cake &amp; Confetti
-            </button>
-            <button type="button" class="cake-step-btn" id="first-bite-cake-btn">
-              <span data-icon="heart" data-icon-size="17" data-icon-fill="true"></span> First Bite &amp; Forehead Kiss
-            </button>
-            <button type="button" class="cake-step-btn" id="play-dialogue-btn">
-              <span data-icon="sparkles" data-icon-size="17"></span> Reveal Their Conversation
-            </button>
-          </div>
-
-          <div class="dialogue-bubbles" id="cake-dialogue">
-            <div class="bubble he"><span class="bubble-label">He</span>"I love you more than anything, Kangi."</div>
-            <div class="bubble she"><span class="bubble-label">She (smiling)</span>"I know."</div>
-            <div class="bubble-action">— He hugs her tightly —</div>
-            <div class="bubble he"><span class="bubble-label">He (playfully)</span>"Neen love you helalva antha?"</div>
-            <div class="bubble she"><span class="bubble-label">She</span>"Illa."</div>
-            <div class="bubble he"><span class="bubble-label">He (surprised)</span>"Yaake? Love madalva neen nanna?"</div>
-            <div class="bubble she"><span class="bubble-label">She (mischievous smile)</span>"Ninge en ansuthe adbidu... baa, uta madsthini."</div>
-            <div class="bubble-action">— He bursts into laughter, holding her close —</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         CHAPTER 10: FINAL BIRTHDAY MESSAGE — FOR THE BOY WHO MEANS EVERYTHING
-         ==================================================================== -->
-    <section class="chapter chapter-ch10" id="chapter-10" aria-labelledby="ch10-title">
-      <div class="chapter-inner">
-        <header class="chapter-header reveal">
-          <span class="eyebrow" style="color:var(--gold-soft);">
-            <span data-icon="star" data-icon-size="14" data-icon-fill="true"></span>
-            Chapter 10 · Finale
-          </span>
-          <h2 class="chapter-title" id="ch10-title" style="color:#fff8ec;">For The Boy Who Means Everything</h2>
-        </header>
-
-        <div class="scene-frame dark tall-mobile reveal" data-scene="midnightFinale">
-          <span class="scene-tag">
-            <span data-icon="star" data-icon-size="13"></span>
-            Under the Midnight Sky
-          </span>
-        </div>
-
-        <article class="letter-card reveal" aria-label="Birthday letter">
-          <div class="letter-body">
-            <p>Happy Birthday to the most wonderful person in my life! ❤️</p>
-            <p>From those little fights in <span class="kn" style="color:#f0cf89;">ಸರ್ಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಶಿವನೇನಹಳ್ಳಿ</span> to the beautiful journey we are living today...</p>
-            <p>Look how far we have come.</p>
-            <p>We grew up together. We changed together. We made countless memories. And through every stage of life, you remained one of the most beautiful parts of my world.</p>
-            <p>Thank you for caring for me, protecting me, making me smile, feeding me your first bite, bringing me that little nose pin, calling me even when I cut your calls, and loving me in ways that sometimes I don't even know how to express.</p>
-            <p>
-              I may not always say it.<br />
-              I may not always show it.<br />
-              I may not always return your love in the same way.
-            </p>
-            <p>But please remember one thing:</p>
-            <p class="love-emphasis">I LOVE YOU.</p>
-            <p>I want you beside me in every chapter that is yet to come.</p>
-            <p>May you achieve everything you dream of. May your life be filled with happiness, good health, success, peace and endless reasons to smile.</p>
-            <p>Never stop being that wonderful boy who made a little girl's school days special and eventually became her favourite person.</p>
-            <p>Happy Birthday, my idiot. ❤️</p>
-          </div>
-          <div class="letter-signoff">
-            With all my love,<br />
-            Your Kangi.
-          </div>
-        </article>
-
-        <!-- Hidden Surprise Heart -->
-        <div class="secret-heart-box reveal">
-          <button type="button" class="secret-heart-btn" id="secret-heart-btn">
-            <span data-icon="heart" data-icon-size="19" data-icon-fill="true"></span>
-            <span>Tap this heart for a hidden note</span>
-          </button>
-          <div class="secret-reveal-card" id="secret-reveal-card">
-            <p class="quote-en" style="margin-bottom:8px;">
-              "He was once that little boy who used to fight with her in school. Today, he is the same person who loves her endlessly. And she is still that little girl who wants him beside her, not just today, but in every tomorrow."
-            </p>
-            <p style="font-size:0.84rem;opacity:0.78;">— Kept safely in my heart, always.</p>
-          </div>
-        </div>
-
-        <!-- Glowing Closing Lines & Actions -->
-        <div class="finale-closing reveal">
-          <p class="glowing-sentence">"Our story started in a classroom... but I hope it never ends."</p>
-          <p class="finale-sub">
-            To many more birthdays, first bites, silly fights, endless calls, little surprises and a lifetime together. ❤️
-          </p>
-
-          <div class="finale-actions">
-            <button type="button" class="btn-primary-story" id="launch-fireworks-btn">
-              <span data-icon="partyPopper" data-icon-size="18"></span>
-              <span>Celebrate With Fireworks</span>
-            </button>
-            <button type="button" class="btn-replay" id="replay-story-btn">
-              <span data-icon="rotateCcw" data-icon-size="17"></span>
-              <span>Replay Our Story</span>
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <div class="toast" id="story-toast" role="status" aria-live="polite"></div>
+    <div id="story-toast" class="toast" role="status" aria-live="polite"></div>
+  </div>
 
   <script type="module" src="js/app.js"></script>
 </body>
